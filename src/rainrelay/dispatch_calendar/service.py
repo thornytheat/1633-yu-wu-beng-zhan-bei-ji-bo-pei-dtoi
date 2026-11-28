@@ -52,6 +52,7 @@ def compile_delivery(
         "model": model,
         "evaluation": assessment.report,
         "evaluation_passed": assessment.test_passed,
+        "evaluation_status": assessment.status,
         "drift": {
             "checked": drift.assessed,
             "manual_required": drift.blocked,

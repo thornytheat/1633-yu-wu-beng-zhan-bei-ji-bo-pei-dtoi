@@ -28,3 +28,6 @@
 | TRAP-44 | 稀疏或常量参考出现越界值时拦住自动分派 | `src/rainrelay/rain_regimes/service.py` | `tests/test_rain_regimes.py::test_constant_distribution_detects_outside` |
 | TRAP-53 | 同批重排仍得到相同证据和决策 | `src/rainrelay/dispatch_calendar/service.py` | `tests/test_dispatch_calendar.py::test_report_is_permutation_invariant` |
 | TRAP-54 | 单笔推理与合并调用的结果一致 | `src/rainrelay/pump_subspace/service.py` | `tests/test_pump_subspace.py::test_score_is_batch_invariant` |
+| TRAP-61 | 迟到修订不改回放评分与结论 | `src/rainrelay/relay_backtest/service.py` | `tests/test_relay_backtest.py::test_late_revision_does_not_change_replay` |
+| TRAP-62 | 矛盾最高修订退出排序且不计未结案 | `src/rainrelay/relay_backtest/service.py` | `tests/test_relay_backtest.py::test_conflicting_top_revision_exits_ranking` |
+| TRAP-63 | 未结案单可能翻转排序结论时回放标待核，拨配沿用人工复核 | `src/rainrelay/relay_backtest/service.py` | `tests/test_relay_backtest.py::test_unclosed_orders_can_leave_replay_pending` |

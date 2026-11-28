@@ -121,6 +121,12 @@ function replayEvidence() {
   ui.replay_loss.textContent = `${number(overall.loss)} / ${number(overall.reference_loss)}`;
   ui.replay_metric.textContent = evaluation.metric;
   ui.replay_count.textContent = `${evaluation.holdout_cases} 笔回放 · ${evaluation.calibration_cases} 笔校准`;
+  const ranking = evaluation.ranking || {};
+  const verdict = ({ passed: '采信：排序达标', failed: '未通过：拨配沿用人工复核', pending: '待核：未结案单可能改变结论' })[ranking.status] || '—';
+  const pending = ranking.pending_cases ? ` · ${ranking.pending_cases} 笔未结案` : '';
+  const span = ranking.auc_low !== null && ranking.auc_low !== undefined && ranking.auc_low !== ranking.auc_high
+    ? ` · 排序区间 ${number(ranking.auc_low)}–${number(ranking.auc_high)}` : '';
+  ui.replay_verdict.textContent = `${verdict}${pending}${span}`;
   ui.regimes.replaceChildren();
   for (const [name, meta] of Object.entries(drift.groups)) {
     const status = ({ STABLE: '参考稳定', WATCH: '持续观察', REGIME_CHANGED: '暂停自动', LOW_SUPPORT: '样本不足', NO_BATCH: '空组' })[meta.status];

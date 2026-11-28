@@ -1,4 +1,5 @@
 from bisect import bisect_left
+from collections import Counter
 from itertools import groupby
 from math import ceil, log
 from statistics import mean
@@ -94,6 +95,55 @@ def paired_auc(rows, *, baseline=False):
         gain += pos * (prior_neg + neg / 2)
         prior_neg += neg
     return gain / (positives * negatives)
+
+
+def _concord(high, low):
+    return 1.0 if high > low else 0.5 if high == low else 0.0
+
+
+def auc_bounds(rows, pending):
+    """未结案单任意判成报警或正常时，排序指标（AUC）的可达区间。
+
+    已结案单的标签固定，未结案单只知其分数。固定未结案单中判报警的
+    笔数 a 后，分子关于“哪些笔判报警”在分数最高的 a 笔处取最大、
+    最低的 a 笔处取最小（交换论证：把较高分单从正常改判报警，分子
+    不减）；分母只与 a 有关。逐 a 取极值即得精确区间，无需枚举
+    2^k 种判定。任一端无可行判定（分母为零）时返回 (None, None)。
+    """
+    positives = [row.predicted for row in rows if row.actual == 1]
+    negatives = [row.predicted for row in rows if row.actual != 1]
+    base = sum(_concord(p, n) for p in positives for n in negatives)
+    gains = [sum(_concord(s, n) for n in negatives) for s in pending]
+    costs = [sum(_concord(p, s) for p in positives) for s in pending]
+    total_pos, total_neg, k = len(positives), len(negatives), len(pending)
+
+    def extreme(reverse):
+        # 前 a 笔判报警：reverse=True 时高分优先（上界），否则低分优先（下界）。
+        order = sorted(zip(pending, gains, costs), key=lambda item: item[0], reverse=reverse)
+        tally = Counter(item[0] for item in order)
+        seen = Counter()
+        equal_pairs = 0.0
+        alarm_gain = 0.0
+        normal_cost = sum(item[2] for item in order)
+        best = None
+        for a in range(k + 1):
+            if a:
+                score, gain, cost = order[a - 1]
+                alarm_gain += gain
+                normal_cost -= cost
+                equal_pairs += tally[score] - 2 * seen[score] - 1
+                seen[score] += 1
+            pairs = (total_pos + a) * (total_neg + k - a)
+            if not pairs:
+                continue
+            span = a * (k - a)
+            cross = span - 0.5 * equal_pairs if reverse else 0.5 * equal_pairs
+            value = (base + alarm_gain + normal_cost + cross) / pairs
+            if best is None or (reverse and value > best) or (not reverse and value < best):
+                best = value
+        return best
+
+    return extreme(False), extreme(True)
 
 
 def censored_order(rows, *, baseline=False):

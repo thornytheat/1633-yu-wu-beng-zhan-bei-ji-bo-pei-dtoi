@@ -26,6 +26,7 @@ class Assessment:
     calibration: tuple[tuple[float, float], ...]
     radius: float | None
     test_passed: bool
+    status: str
     report: dict
 
 
