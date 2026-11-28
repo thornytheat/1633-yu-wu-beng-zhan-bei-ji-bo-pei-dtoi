@@ -1,0 +1,6 @@
+:root {
+  --bg:#e9f0ec; --surface:#f4faf6; --ink:#213e34; --muted:#507061; --line:#c4d7ce;
+  --accent:#1d745a; --accent-soft:#b2d8c6; --warning:#a03733; --button-text:#f4faf6;
+  --font-ui:"Hiragino Sans GB", sans-serif; --font-display:"Hiragino Sans GB", sans-serif; --font-num:Avenir Next Condensed, sans-serif;
+  --radius:8px; --pad:16px; --gap:12px; --row:36px; --control:38px;
+}

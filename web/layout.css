@@ -1,0 +1,60 @@
+
+.kpis {grid-area:metrics} .picture {grid-area:picture} .queue-panel {grid-area:queue}
+.detail-panel {grid-area:details} .replay {grid-area:replay}
+
+.frame {grid-template-columns:188px minmax(0,1fr); border-top:7px solid var(--accent)}
+nav {display:grid; align-self:stretch; align-content:start; padding:28px 17px; gap:12px; background:var(--surface); border-right:1px solid var(--line)}
+nav a {padding:9px 0; border-bottom:1px solid var(--line)}
+.workspace {padding:24px 28px}
+.topbar {grid-template-columns:minmax(0,1fr) max-content; border-bottom:2px solid var(--accent); padding-bottom:13px}
+.sheet {grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);grid-template-areas:"metrics replay" "picture replay" "queue details"}
+.kpis {background:var(--accent-soft);border-radius:var(--radius)}
+.kpi + .kpi {border-left:1px solid var(--line)}
+.picture{margin-top:2px;border-left:3px solid var(--accent)}
+.replay{align-self:stretch; border-top:3px solid var(--accent)}
+@media(max-width:1050px){.topbar{grid-template-columns:1fr}}
+@media(max-width:720px){nav{display:flex;padding:9px 12px}.workspace{padding:13px}}
+
+body {margin:0; background:var(--bg); color:var(--ink); font-family:var(--font-ui); font-size:14px; min-width:0; font-size:13px}
+.brand {letter-spacing:.13em; font-weight:760; color:#205c49;letter-spacing:.105em}
+.topbar .context {color:#3f6958}
+.controls input {width:90px; height:var(--control); border-radius:18px;text-align:center;background:#f8fcf8}
+.controls .action {border-radius:18px}
+.kpi {display:flex; flex-direction:column; justify-content:space-between; min-width:0; gap:8px; padding:var(--pad); padding:13px 10px}
+.kpi strong {font:750 clamp(19px,2.6vw,34px)/1 var(--font-num); font-variant-numeric:tabular-nums; color:#154e3c;font-size:clamp(21px,2.15vw,30px)}
+.picture canvas {background:#e1eee7;border:1px solid #c0d6cb;border-radius:6px}
+.panel-title h2 {color:#285d49}
+.panel-title span {font-size:11px;text-transform:uppercase;color:#416958}
+.replay {background:#f7fbf8}
+.replay strong {font-size:23px;color:#155e48}
+.queue-panel table {font-size:12px}
+.queue-panel th {color:#42695b;background:#e7f2eb}
+.queue-panel td {border-bottom:1px dotted #b7cbc0}
+.queue-panel tr:nth-child(even):not([data-selected=true]) {background:#edf4ef}
+.state-label {display:inline-block;font-size:12px; border:1px solid var(--line); padding:3px 5px; white-space:nowrap; background:#e6efe8;border-color:#bad1c5;border-radius:4px}
+.tag-allocated {background:var(--accent-soft); color:var(--ink); border-color:var(--accent); background:#d6eee0;color:#205343}
+.tag-held,.tag-manual {color:var(--warning); background:#fae9e1;border-color:#ddc2ad;color:#873c2f}
+.detail-panel {border-block:3px double #869f91}
+.statusbar {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 17px; padding:13px 0; font-size:12px; color:var(--muted); border-top:1px solid var(--line); margin-top:var(--gap); font-variant-numeric:tabular-nums; color:#416354}
+
+.transport-slip {padding:10px 11px;border:1px solid #bdd5c8;border-top:3px solid #37785f;background:#e6f0eb;margin-top:13px}
+.transport-slip h3 {color:#285d48;font-size:13px;margin-bottom:7px}
+.transport-slip dl {display:grid;grid-template-columns:1fr 1fr;gap:4px 13px}
+.transport-slip .scene-row {display:flex;justify-content:space-between;border-bottom:1px dashed #a8c1b4;padding:4px 0;gap:7px}
+.transport-slip dt {font-size:12px;color:#386a57}
+.transport-slip dd {margin:0;color:#164f3a;font-weight:800;font-family:var(--font-num);white-space:nowrap}
+.transport-slip .scene-row:nth-child(even) {border-bottom-color:#95bbab}
+@media(max-width:530px){.transport-slip dl{grid-template-columns:1fr}}
+
+.controls .action:first-of-type:hover:enabled {background:#155e48}
+.controls .secondary:hover:enabled {background:#e1eee7;border-color:#a7c4b3}
+nav a:hover {background:#dcebe4}
+.picture .caption {color:#365f51}
+.queue-panel .filters input,.queue-panel .filters select {border-color:#abc5b7;background:#edf5ef}
+.queue-panel .row-button:hover {color:#1a6e56}
+.detail-panel .panel-title {border-bottom:1px solid #adc5b8;padding-bottom:8px}
+.detail-panel .ticket-values dd {color:#214e3c;font-weight:720}
+.detail-panel .decision-note {background:#f6ebe3;color:#7e3426;padding:7px;border-radius:4px}
+.model-paper li {border-top:1px dotted #a7c6b6}
+.model-paper p:first-of-type {color:#315f4f;font-weight:700}
+.statusbar a {color:#17654e;text-decoration-style:double}
